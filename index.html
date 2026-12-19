@@ -1015,9 +1015,6 @@ footer {
 .event-icon .dot { fill:var(--gold); stroke:none; }
 .event-icon .flame { fill:var(--clay); fill-opacity:0.35; stroke:var(--clay); }
 
-/* Share */
-.share-btn { align-self:auto; }
-
 /* ── HINDI ───────────────────────────────────────────── */
 /* Devanagari doesn't take wide letter-spacing, caps or italics well */
 html[lang="hi"] :is(.eyebrow,.cd-lbl,.directions-link,.submit-btn,.field > label,.field .group-label,.footer-note,
@@ -1398,10 +1395,6 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
 <!-- FOOTER -->
 <footer>
   <div class="monogram">A&amp;D</div>
-  <a class="directions-link share-btn" id="wa-share" href="https://wa.me/" target="_blank" rel="noopener">
-    <svg viewBox="0 0 16 16"><path d="M8 2a6 6 0 0 0-5.2 9L2 14l3.1-.8A6 6 0 1 0 8 2Z"/></svg>
-    <span data-i18n="share">Share on WhatsApp</span>
-  </a>
   <div class="footer-contacts">
     <span><span data-i18n="avi">Avi</span> &nbsp;·&nbsp; <a href="tel:+917017430151">7017430151</a></span>
     <div class="footer-bullet"></div>
@@ -1529,7 +1522,6 @@ var HI={
   send:'उत्तर भेजें',
   okEyebrow:'प्राप्त हुआ', okTitle:'धन्यवाद',
   okText:'आपका उत्तर मिल गया — आपके साथ उत्सव मनाने की प्रतीक्षा रहेगी।',
-  share:'व्हाट्सऐप पर भेजें',
   avi:'अवि', divya:'दिव्या',
   footNote:'सप्रेम &nbsp;·&nbsp; अवि &amp; दिव्या'
 };
@@ -1566,8 +1558,7 @@ var MSG={
     guestsEmpty:'Please enter the number of guests.', guestsRange:'Guests must be between 1 and 10.',
     noteLong:'Message is too long (max 1000 characters).',
     sending:'Sending…', failed:"Couldn't send — please try again.",
-    title:'Avi & Divya — Wedding',
-    shareText:"You're invited to Avi & Divya's wedding reception 💐\nSun 31 Jan 2027, 6 PM onwards · Kiran Farms, Muzaffarnagar"
+    title:'Avi & Divya — Wedding'
   },
   hi:{
     nameEmpty:'कृपया अपना नाम लिखें।', nameShort:'नाम बहुत छोटा लग रहा है।',
@@ -1578,8 +1569,7 @@ var MSG={
     guestsEmpty:'कृपया अतिथियों की संख्या लिखें।', guestsRange:'अतिथि 1 से 10 के बीच होने चाहिए।',
     noteLong:'संदेश बहुत लंबा है (अधिकतम 1000 अक्षर)।',
     sending:'भेजा जा रहा है…', failed:'भेजा नहीं जा सका — कृपया फिर से प्रयास करें।',
-    title:'अवि & दिव्या — शुभ विवाह',
-    shareText:'अवि & दिव्या के शुभ विवाह के स्वागत समारोह में आप सादर आमंत्रित हैं 💐\nरविवार 31 जनवरी 2027, सायं 6 बजे से · किरण फ़ार्म्स, मुज़फ़्फ़रनगर'
+    title:'अवि & दिव्या — शुभ विवाह'
   }
 };
 function t(k){return MSG[LANG][k];}
@@ -1707,14 +1697,6 @@ function submitRSVP(evt,form){
   return false;
 }
 
-/* Shares the plain link (reception only) — never the full-invite code */
-function updateShare(){
-  var a=document.getElementById('wa-share');
-  var url=/^https?:$/.test(location.protocol)
-    ? location.origin+location.pathname+(LANG==='hi'?'?lang=hi':'') : '';
-  a.href='https://wa.me/?text='+encodeURIComponent(t('shareText')+(url?'\n\n'+url:''));
-}
-
 function setLang(l){
   LANG=(l==='hi')?'hi':'en';
   document.documentElement.lang=LANG;
@@ -1735,7 +1717,6 @@ function setLang(l){
   var msg=document.querySelector('.form-msg');
   if(msg.dataset.key) msg.textContent=t(msg.dataset.key);
   validateRSVP.relabel();
-  updateShare();
   try{localStorage.setItem('lang',LANG);}catch(e){}
 }
 document.querySelectorAll('.lang-toggle button').forEach(function(b){
