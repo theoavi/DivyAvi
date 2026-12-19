@@ -3,18 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Avi &amp; Divya's wedding — Tilak &amp; Ghurchadi, Saturday 23 January 2027, Hotel Asia, Jammu · Wedding, Sunday 24 January 2027, Hari Niwas Palace, Jammu · Reception, Sunday 31 January 2027, Kiran Farms, Muzaffarnagar.">
+<meta name="description" content="Avi &amp; Divya's wedding celebrations · January 2027. Open to view your invitation.">
 <meta name="theme-color" content="#EDE6D6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231B2340'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23D4AF5F' stroke-width='1.5' stroke-dasharray='2 2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23D4AF5F'%3EA%26amp;D%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <!-- Link preview (WhatsApp, iMessage, etc.). og:image must be a full https:// URL once the site is live. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Avi &amp; Divya — Wedding Invitation">
-<meta property="og:description" content="Tilak &amp; Ghurchadi · Sat 23 Jan · Jammu  |  Wedding · Sun 24 Jan · Jammu  |  Reception · Sun 31 Jan · Muzaffarnagar">
+<meta property="og:description" content="You're invited · January 2027">
 <meta property="og:image" content="images/wedding-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* ── INVITATION MODE ──────────────────────────────────
+   A link with a full-invite code, e.g.  yoursite.com/?i=6drhzd,  shows all three functions.
+   Any other link (no code, or a wrong one) shows the Reception only.
+   To give a family their own code, add it to this list (lowercase letters/numbers). */
+var FULL_CODES=['6drhzd'];
+(function(){
+  var c=null,full=false;
+  try{c=new URLSearchParams(location.search).get('i');}catch(e){}
+  c=c&&c.trim().toLowerCase();
+  if(c&&FULL_CODES.indexOf(c)!==-1){full=true;try{localStorage.setItem('invite',c);}catch(e){}}
+  else if(!c){try{var sv=localStorage.getItem('invite');full=!!sv&&FULL_CODES.indexOf(sv)!==-1;}catch(e){}}
+  window.MODE=full?'full':'rec';
+  document.documentElement.className+=full?' mode-full':' mode-rec';
+})();
+</script>
 <title>Avi &amp; Divya — Wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -539,6 +555,8 @@ body {
   font-weight:300;
   color:var(--ink);
 }
+html:not(.mode-full) [data-full] { display:none !important; }
+.mode-rec .events-grid { grid-template-columns:minmax(0,420px); justify-content:center; }
 .events-grid {
   display:grid;
   grid-template-columns:repeat(3, 1fr);
@@ -597,6 +615,25 @@ body {
   color:var(--ink);
 }
 .event-address { font-size:13.5px; color:var(--ink-60); line-height:1.7; }
+/* Long-weekend tip on the Wedding card */
+.event-note {
+  margin-top:16px;
+  padding:12px 14px;
+  border:1px dashed var(--gold);
+  background:var(--gold-pale);
+  font-size:13px;
+  line-height:1.6;
+  color:var(--ink-60);
+}
+.event-note b {
+  display:block;
+  font-family:'Cormorant SC','Hind',serif;
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:0.14em;
+  color:var(--gold);
+  margin-bottom:4px;
+}
 .event-links {
   display:flex;
   flex-direction:column;
@@ -1084,18 +1121,18 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
         <p class="ic-line" data-i18n="icLine">invite you to celebrate their wedding</p>
         <div class="ic-orn"><span></span><i></i><span></span></div>
         <div class="ic-events">
-          <div class="ic-event">
+          <div class="ic-event" data-full>
             <span class="ic-ev-title" data-i18n="tilakName">Tilak &amp; Ghurchadi</span>
             <span class="ic-ev-date" data-i18n="icTilakDate">Saturday, 23 January &nbsp;·&nbsp; 6:00 PM</span>
             <span class="ic-ev-place" data-i18n="icTilakPlace">Hotel Asia, Jammu</span>
           </div>
-          <i class="ic-ev-sep"></i>
-          <div class="ic-event">
+          <i class="ic-ev-sep" data-full></i>
+          <div class="ic-event" data-full>
             <span class="ic-ev-title" data-i18n="wedName">The Wedding</span>
             <span class="ic-ev-date" data-i18n="icWedDate">Sunday, 24 January &nbsp;·&nbsp; 10:00 AM</span>
             <span class="ic-ev-place" data-i18n="icWedPlace">Hari Niwas Palace, Jammu</span>
           </div>
-          <i class="ic-ev-sep"></i>
+          <i class="ic-ev-sep" data-full></i>
           <div class="ic-event">
             <span class="ic-ev-title" data-i18n="recName">The Reception</span>
             <span class="ic-ev-date" data-i18n="icRecDate">Sunday, 31 January &nbsp;·&nbsp; 6:00 PM</span>
@@ -1148,7 +1185,7 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
   </div>
   <div class="events-grid">
 
-    <article class="event-card reveal">
+    <article class="event-card reveal" data-full>
       <svg class="ev-corner tl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V9Q2 2 9 2H38"/><path class="thin" d="M7 38V13Q7 7 13 7H38"/><path d="M14 21C10 16 12 10 18 10C23 10 25 15 21 18C18 20 15 18 16 15"/></svg>
       <svg class="ev-corner tr" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V9Q2 2 9 2H38"/><path class="thin" d="M7 38V13Q7 7 13 7H38"/><path d="M14 21C10 16 12 10 18 10C23 10 25 15 21 18C18 20 15 18 16 15"/></svg>
       <svg class="ev-corner bl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V9Q2 2 9 2H38"/><path class="thin" d="M7 38V13Q7 7 13 7H38"/><path d="M14 21C10 16 12 10 18 10C23 10 25 15 21 18C18 20 15 18 16 15"/></svg>
@@ -1188,7 +1225,7 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
       </div>
     </article>
 
-    <article class="event-card reveal d1">
+    <article class="event-card reveal d1" data-full>
       <svg class="ev-corner tl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V9Q2 2 9 2H38"/><path class="thin" d="M7 38V13Q7 7 13 7H38"/><path d="M14 21C10 16 12 10 18 10C23 10 25 15 21 18C18 20 15 18 16 15"/></svg>
       <svg class="ev-corner tr" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V9Q2 2 9 2H38"/><path class="thin" d="M7 38V13Q7 7 13 7H38"/><path d="M14 21C10 16 12 10 18 10C23 10 25 15 21 18C18 20 15 18 16 15"/></svg>
       <svg class="ev-corner bl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V9Q2 2 9 2H38"/><path class="thin" d="M7 38V13Q7 7 13 7H38"/><path d="M14 21C10 16 12 10 18 10C23 10 25 15 21 18C18 20 15 18 16 15"/></svg>
@@ -1212,6 +1249,7 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
       <div class="event-rule"></div>
       <div class="event-venue" data-i18n="wedVenue">Hari Niwas Palace</div>
       <p class="event-address" data-i18n="wedAddr">Palace Road, Jammu<br>Jammu &amp; Kashmir — 180001</p>
+      <p class="event-note" data-i18n="wedNote"><b>Make a long weekend of it</b>The wedding is on a Sunday, and Tuesday 26 January is Republic Day — take Monday off and enjoy four days, Saturday to Tuesday.</p>
       <div class="event-links">
         <a class="directions-link" target="_blank" rel="noopener"
            href="https://www.google.com/maps/search/?api=1&amp;query=Hari+Niwas+Palace+Jammu">
@@ -1295,7 +1333,7 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
       <div class="field" role="group" aria-labelledby="lbl-att">
         <span class="group-label" id="lbl-att" data-i18n="lblAttending">Which will you attend?</span>
         <div class="choices">
-          <label class="choice"><input type="checkbox" value="Wedding" data-att>
+          <label class="choice" data-full><input type="checkbox" value="Wedding" data-att>
             <span><span data-i18n="wedName">The Wedding</span> <small data-i18n="chWedWhen">· 24 Jan, Jammu</small></span></label>
           <label class="choice"><input type="checkbox" value="Reception" data-att>
             <span><span data-i18n="recName">The Reception</span> <small data-i18n="chRecWhen">· 31 Jan, Muzaffarnagar</small></span></label>
@@ -1324,9 +1362,9 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
             <label for="eng-checkin-date" data-i18n="lblCheckinDate">Check-in date (optional)</label>
             <select id="eng-checkin-date" name="checkin_date">
               <option value="" data-i18n="optSelect">Select</option>
-              <option value="22 Jan - Jammu" data-city="Wedding" data-i18n="ci22">Fri, 22 Jan — Jammu</option>
-              <option value="23 Jan - Jammu" data-city="Wedding" data-i18n="ci23">Sat, 23 Jan — Jammu</option>
-              <option value="24 Jan - Jammu" data-city="Wedding" data-i18n="ci24">Sun, 24 Jan — Jammu</option>
+              <option value="22 Jan - Jammu" data-full data-city="Wedding" data-i18n="ci22">Fri, 22 Jan — Jammu</option>
+              <option value="23 Jan - Jammu" data-full data-city="Wedding" data-i18n="ci23">Sat, 23 Jan — Jammu</option>
+              <option value="24 Jan - Jammu" data-full data-city="Wedding" data-i18n="ci24">Sun, 24 Jan — Jammu</option>
               <option value="30 Jan - Muzaffarnagar" data-city="Reception" data-i18n="ci30">Sat, 30 Jan — Muzaffarnagar</option>
               <option value="31 Jan - Muzaffarnagar" data-city="Reception" data-i18n="ci31">Sun, 31 Jan — Muzaffarnagar</option>
               <option value="No stay needed" data-i18n="ciNone">No stay needed</option>
@@ -1344,6 +1382,7 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
         <p class="field-err" id="err-note" aria-live="polite"></p>
       </div>
       <input type="hidden" name="event" value="Wedding">
+      <input type="hidden" name="invite" id="eng-invite" value="Reception only">
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <button type="submit" class="submit-btn" disabled><span class="dot"></span><span data-i18n="send">Send RSVP</span></button>
       <div class="form-msg" role="status"></div>
@@ -1373,9 +1412,16 @@ html[lang="hi"] .ic-line { font-size:15.5px; line-height:1.6; }
 <div class="toran toran-bottom" aria-hidden="true"></div>
 
 <script>
-/* Countdown to 23 Jan 2027, 6:00 PM IST (12:30 UTC) — Tilak & Ghurchadi, the first function */
+/* Reception-only invitations: take the hidden functions out of the page entirely */
+if(window.MODE!=='full'){
+  document.querySelectorAll('[data-full]').forEach(function(el){el.remove();});
+}else{
+  document.getElementById('eng-invite').value='Full';
+}
+/* Countdown to the guest's first function, 6:00 PM IST (12:30 UTC):
+   full invite → Tilak & Ghurchadi, 23 Jan; reception only → Reception, 31 Jan */
 (function(){
-  var target=Date.UTC(2027,0,23,12,30,0);
+  var target=window.MODE==='full'?Date.UTC(2027,0,23,12,30,0):Date.UTC(2027,0,31,12,30,0);
   var D=document.getElementById('cd-days'),
       H=document.getElementById('cd-hours'),
       M=document.getElementById('cd-mins'),
@@ -1457,6 +1503,7 @@ var HI={
   wedTime:'बारात का स्वागत &nbsp;·&nbsp; प्रातः 10:00 बजे',
   wedVenue:'हरि निवास पैलेस',
   wedAddr:'पैलेस रोड, जम्मू<br>जम्मू और कश्मीर — 180001',
+  wedNote:'<b>लंबे सप्ताहांत का आनंद लें</b>विवाह रविवार को है और मंगलवार 26 जनवरी को गणतंत्र दिवस का अवकाश है — सोमवार की छुट्टी लें और शनिवार से मंगलवार तक चार दिन साथ बिताएं।',
   recDate:'रविवार &nbsp;·&nbsp; 31 जनवरी 2027',
   recName:'स्वागत समारोह',
   recTime:'सायं 6:00 बजे से',
@@ -1486,6 +1533,29 @@ var HI={
   avi:'अवि', divya:'दिव्या',
   footNote:'सप्रेम &nbsp;·&nbsp; अवि &amp; दिव्या'
 };
+/* Wording used instead of the normal text on reception-only invitations */
+var REC={
+  en:{
+    heroEyebrow:'Wedding Reception',
+    heroSub:'31 January 2027 &nbsp;·&nbsp; Muzaffarnagar',
+    icLine:'invite you to the reception celebrating their wedding',
+    cdHead:'The reception begins in',
+    cdDate:'Sunday, 31st January 2027',
+    evTitle:'An evening of celebration',
+    rsvpSub:"We'd love to know you're coming. Please RSVP by 10 January.",
+    lblAttending:'Will you be joining us?'
+  },
+  hi:{
+    heroEyebrow:'स्वागत समारोह निमंत्रण',
+    heroSub:'31 जनवरी 2027 &nbsp;·&nbsp; मुज़फ़्फ़रनगर',
+    icLine:'अपने शुभ विवाह के उपलक्ष्य में आयोजित स्वागत समारोह में आपको सादर आमंत्रित करते हैं',
+    cdHead:'स्वागत समारोह आरंभ होने में शेष समय',
+    cdDate:'रविवार, 31 जनवरी 2027',
+    evTitle:'एक उत्सव भरी शाम',
+    rsvpSub:'आपके आगमन की सूचना से हमें प्रसन्नता होगी। कृपया 10 जनवरी तक उत्तर दें।',
+    lblAttending:'क्या आप पधारेंगे?'
+  }
+};
 var MSG={
   en:{
     nameEmpty:'Please enter your name.', nameShort:'Name looks too short.',
@@ -1497,7 +1567,7 @@ var MSG={
     noteLong:'Message is too long (max 1000 characters).',
     sending:'Sending…', failed:"Couldn't send — please try again.",
     title:'Avi & Divya — Wedding',
-    shareText:"You're invited to Avi & Divya's wedding 💐\nTilak & Ghurchadi · Sat 23 Jan 2027, 6 PM · Hotel Asia, Jammu\nWedding · Sun 24 Jan 2027, 10 AM · Hari Niwas Palace, Jammu\nReception · Sun 31 Jan 2027, 6 PM · Kiran Farms, Muzaffarnagar"
+    shareText:"You're invited to Avi & Divya's wedding reception 💐\nSun 31 Jan 2027, 6 PM onwards · Kiran Farms, Muzaffarnagar"
   },
   hi:{
     nameEmpty:'कृपया अपना नाम लिखें।', nameShort:'नाम बहुत छोटा लग रहा है।',
@@ -1509,7 +1579,7 @@ var MSG={
     noteLong:'संदेश बहुत लंबा है (अधिकतम 1000 अक्षर)।',
     sending:'भेजा जा रहा है…', failed:'भेजा नहीं जा सका — कृपया फिर से प्रयास करें।',
     title:'अवि & दिव्या — शुभ विवाह',
-    shareText:'अवि & दिव्या के शुभ विवाह में आप सादर आमंत्रित हैं 💐\nतिलक एवं घुड़चढ़ी · शनिवार 23 जनवरी 2027, सायं 6 बजे · होटल एशिया, जम्मू\nशुभ विवाह · रविवार 24 जनवरी 2027, प्रातः 10 बजे · हरि निवास पैलेस, जम्मू\nस्वागत समारोह · रविवार 31 जनवरी 2027, सायं 6 बजे · किरण फ़ार्म्स, मुज़फ़्फ़रनगर'
+    shareText:'अवि & दिव्या के शुभ विवाह के स्वागत समारोह में आप सादर आमंत्रित हैं 💐\nरविवार 31 जनवरी 2027, सायं 6 बजे से · किरण फ़ार्म्स, मुज़फ़्फ़रनगर'
   }
 };
 function t(k){return MSG[LANG][k];}
@@ -1637,6 +1707,7 @@ function submitRSVP(evt,form){
   return false;
 }
 
+/* Shares the plain link (reception only) — never the full-invite code */
 function updateShare(){
   var a=document.getElementById('wa-share');
   var url=/^https?:$/.test(location.protocol)
@@ -1649,8 +1720,8 @@ function setLang(l){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     if(el._en==null) el._en=el.innerHTML;
-    var hi=HI[el.getAttribute('data-i18n')];
-    el.innerHTML=(LANG==='hi'&&hi!=null)?hi:el._en;
+    var k=el.getAttribute('data-i18n'), hi=HI[k], rec=window.MODE!=='full'?REC[LANG][k]:null;
+    el.innerHTML=rec!=null?rec:(LANG==='hi'&&hi!=null)?hi:el._en;
   });
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
     if(el._enPh==null) el._enPh=el.placeholder;
